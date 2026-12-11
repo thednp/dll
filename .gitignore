@@ -1,6 +1,7 @@
 node_modules
 .nyc_output
 experiments
+TMP
 coverage
 .vitest/
 test/__screenshots__

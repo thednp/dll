@@ -43,5 +43,5 @@ jobs:
       - name: Check formatting, lint, and types
         run: vp check
 
-      - name: Build package
+      - name: Build
         run: vp pack
