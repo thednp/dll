@@ -9,9 +9,9 @@ import {
   removeAttribute,
   setElementStyle,
 } from "@thednp/shorty";
-import dataSRC from "./dataSRC";
-import type { CallbackFunction, LoadMediaTarget } from "./types";
-import { isImage, isSource, isVideo } from "./utils";
+import dataSRC from "./dataSRC.ts";
+import type { CallbackFunction, LoadMediaTarget } from "./types.ts";
+import { isImage, isSource, isVideo } from "./utils.ts";
 
 /**
  * Load media for single target.
@@ -19,10 +19,7 @@ import { isImage, isSource, isVideo } from "./utils";
  * @param mediaElement
  * @param imageCallback callback function
  */
-const loadMedia = (
-  mediaElement: LoadMediaTarget,
-  imageCallback?: CallbackFunction,
-) => {
+const loadMedia = (mediaElement: LoadMediaTarget, imageCallback?: CallbackFunction) => {
   const isSOURCE = isSource(mediaElement);
   const loadEv = isSOURCE ? loadstartEvent : loadEvent;
   const newVideo = isSOURCE ? createElement("VIDEO") : null;

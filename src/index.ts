@@ -1,10 +1,10 @@
 import { isFunction, querySelector } from "@thednp/shorty";
 
-import loadMedia from "./loadMedia";
-import getMediaElements from "./getMediaElements";
-import type { CallbackFunction } from "./types";
+import loadMedia from "./loadMedia.ts";
+import getMediaElements from "./getMediaElements.ts";
+import type { CallbackFunction } from "./types.ts";
 
-// import version from './version';
+// import version from './version.ts';
 
 // DLL DEFINITION
 // ==============

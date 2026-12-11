@@ -1,5 +1,5 @@
-import { version } from "../package.json";
+import pkg from "../package.json" with { type: "JSON" };
 
-const Version = version;
+const Version = pkg.version;
 
 export default Version;

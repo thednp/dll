@@ -1,0 +1,13 @@
+# @thednp/dll
+
+Double Lazy Load for Images, Videos and Background Images.
+
+Install:
+
+  npm install @thednp/dll
+  pnpm add @thednp/dll
+  bun add @thednp/dll
+  vp add @thednp/dll
+
+Entry points: dist/index.mjs (ESM), dist/index.cjs (CJS), dist/index.js (browser global DLL), types in dist/index.d.mts.
+See AGENTS.md for commands and conventions.

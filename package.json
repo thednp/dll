@@ -1,63 +1,67 @@
 {
   "name": "@thednp/dll",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "Double Lazy Load for Images, Videos and Background Images.",
+  "keywords": [
+    "dll",
+    "image",
+    "lazy-load",
+    "typescript",
+    "video"
+  ],
   "homepage": "https://thednp.github.io/dll",
-  "author": "thednp",
+  "bugs": {
+    "url": "https://github.com/thednp/dll/issues"
+  },
   "license": "MIT",
-  "source": "./src/index.ts",
-  "main": "./dist/dll.js",
-  "module": "./dist/dll.mjs",
-  "exports": {
-    ".": {
-      "types": "./dist/dll.d.ts",
-      "require": "./dist/dll.cjs",
-      "import": "./dist/dll.mjs"
-    }
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "badges": "npx -p dependency-version-badge update-badge typescript vite",
-    "format": "deno fmt src",
-    "fix:ts": "deno lint src --fix",
-    "lint": "pnpm lint:ts && pnpm check:ts",
-    "lint:ts": "deno lint src",
-    "check:ts": "tsc --noEmit",
-    "build": "pnpm build-vite",
-    "build-vite": "vite build && pnpm build-docs",
-    "build-docs": "cp dist/dll.js docs/assets/js/dll.js && cp dist/dll.js.map docs/assets/js/dll.js.map",
-    "prepublishOnly": "pnpm up --latest && pnpm format && pnpm lint && pnpm build && pnpm badges"
-  },
+  "author": "thednp",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/thednp/dll.git"
+  },
+  "source": "./src/index.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CHANGELOG.md",
+    "llms.txt",
+    "package.json"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "require": "./dist/index.cjs",
+      "import": "./dist/index.mjs"
+    }
   },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "keywords": [
-    "dll",
-    "lazy-load",
-    "image",
-    "video",
-    "typescript"
-  ],
-  "bugs": {
-    "url": "https://github.com/thednp/dll/issues"
-  },
-  "devDependencies": {
-    "@types/node": "^22.15.23",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.5",
-    "vite-plugin-dts": "^4.5.4"
+  "scripts": {
+    "prepare": "vp config",
+    "pre-test": "vpr clean-coverage",
+    "clean-coverage": "rm -rf coverage .nyc_output",
+    "format": "vp fmt src",
+    "lint": "vpr lint:types && vpr lint:ts",
+    "lint:ts": "vp lint src",
+    "lint:types": "tsc --noEmit",
+    "fix:ts": "vp lint src --fix",
+    "build": "vp pack && vpr build-docs",
+    "build-docs": "cp dist/index.js docs/assets/js/dll.js && cp dist/index.js.map docs/assets/js/dll.js.map",
+    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vp check --fix"
   },
   "dependencies": {
-    "@thednp/shorty": "^2.0.11"
+    "@thednp/shorty": "^2.1.2"
   },
-  "packageManager": "pnpm@8.6.12",
-  "engines": {
-    "node": ">=20",
-    "pnpm": ">=8.6.0"
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "7.1.0-beta",
+    "vite-plus": "catalog:"
   }
 }

@@ -1,5 +1,6 @@
 node_modules
+.nyc_output
 experiments
-.npmignore
-.vscode
-test/_screenshots_
+coverage
+.vitest/
+test/__screenshots__

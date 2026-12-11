@@ -1,6 +1,6 @@
 import { getAttribute, querySelectorAll } from "@thednp/shorty";
 
-import dataSRC from "./dataSRC";
+import dataSRC from "./dataSRC.ts";
 
 /**
  * Returns an `Array` with all `<img>`, `<video>` or HTMLElement
@@ -8,14 +8,9 @@ import dataSRC from "./dataSRC";
  *
  * @param source
  */
-const getMediaElements = (
-  source?: Element,
-) => {
+const getMediaElements = (source?: Element) => {
   // element chidlren with data-src attribute
-  const matchedSelectors = querySelectorAll<HTMLElement>(
-    `[${dataSRC}]`,
-    source,
-  );
+  const matchedSelectors = querySelectorAll<HTMLElement>(`[${dataSRC}]`, source);
   // element has own data-src attribute
   const elementSRC = source && getAttribute(source, dataSRC);
 
