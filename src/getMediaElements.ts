@@ -1,4 +1,4 @@
-import { getAttribute, querySelectorAll } from "@thednp/shorty";
+import { getAttribute, querySelectorAll } from "./dom.ts";
 
 import dataSRC from "./dataSRC.ts";
 

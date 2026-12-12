@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Double Lazy Load for lazy loading images, background images and videos"
+    />
+    <meta
+      name="keywords"
+      content="Double Lazy Load,dll.js,Javascript,Native Javascript,vanilla javascript"
+    />
+    <meta name="author" content="thednp" />
+    <link rel="shortcut icon" href="./assets/img/favicon.ico" />
+    <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png" />
+
+    <title>DLL.js | Double Lazy Load</title>
+
+    <!-- RESET CSS -->
+    <link type="text/css" href="./assets/css/reset.css" rel="stylesheet" />
+
+    <!-- DEMO DLL CSS -->
+    <link type="text/css" href="./assets/css/dll.css" rel="stylesheet" />
+
+    <!-- Tooltip CSS -->
+    <link type="text/css" href="./assets/css/tooltip.min.css" rel="stylesheet" />
+
+    <!-- Synthax highlighter -->
+    <link href="./assets/css/prism.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div class="fill cover"></div>
+    <div class="fill overlay"></div>
+
+    <div class="site-wrapper">
+      <div class="navbar-wrapper">
+        <div class="content-wrap">
+          <h1>DLL.<span>js</span></h1>
+          <ul class="nav">
+            <li><a href="https://github.com/thednp/dll">Github</a></li>
+            <li><a href="https://github.com/thednp/dll/archive/master.zip">Download</a></li>
+            <li><a href="https://www.jsdelivr.com/package/npm/@thednp/dll">CDN</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content-wrap">
+        <h2>What's going on?</h2>
+        <p>
+          DLL.js lazy loaded a 4K image then triggered a callback function. Here's what was actually
+          in place:
+        </p>
+        <pre><code class="language-javascript">// when finished do some callback
+function imageLoadFinished() {
+  // doin some cool stuff, you gonna check the scripts.js
+}
+
+// we lazy load to the .cover class element
+DLL('.cover',imageLoadFinished); 
+</code></pre>
+
+        <p>
+          Unlike the examples below, this is an example where the target element has no child
+          elements and is the only subject to DLL lazy load.
+        </p>
+      </div>
+
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+
+      <div class="content-wrap">
+        <h2>Let's do some lazy load on click</h2>
+        <p>
+          In this example, we target the parent <code>.testCol1</code> element with our function,
+          and DLL lazy loads it's inner elements.
+        </p>
+        <a href="#" class="btn btn-olive top-right">Click me</a>
+        <div class="columns testCol1 fill">
+          <div class="col2">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwcHgiIGhlaWdodD0iMjAwcHgiIHZpZXdCb3g9IjAgMCA0NDAgMjIwIiB4
+        bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9InJnYmEoMTU1
+        LDE1NSwxNTUsMC4wMSkiIGQ9Ik0wIDBoNDQwdjE5NUgwWiIgLz4KPC9zdmc+"
+              alt=""
+            />
+          </div>
+          <div class="col2">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwcHgiIGhlaWdodD0iMjAwcHgiIHZpZXdCb3g9IjAgMCA0NDAgMjIwIiB4
+        bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9InJnYmEoMTU1
+        LDE1NSwxNTUsMC4wMSkiIGQ9Ik0wIDBoNDQwdjE5NUgwWiIgLz4KPC9zdmc+"
+              alt=""
+            />
+          </div>
+          <div class="col2">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwcHgiIGhlaWdodD0iMjAwcHgiIHZpZXdCb3g9IjAgMCA0NDAgMjIwIiB4
+        bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9InJnYmEoMTU1
+        LDE1NSwxNTUsMC4wMSkiIGQ9Ik0wIDBoNDQwdjE5NUgwWiIgLz4KPC9zdmc+"
+              alt=""
+            />
+          </div>
+          <div class="col2">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwcHgiIGhlaWdodD0iMjAwcHgiIHZpZXdCb3g9IjAgMCA0NDAgMjIwIiB4
+        bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9InJnYmEoMTU1
+        LDE1NSwxNTUsMC4wMSkiIGQ9Ik0wIDBoNDQwdjE5NUgwWiIgLz4KPC9zdmc+"
+              alt=""
+            />
+          </div>
+          <div class="col2">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwcHgiIGhlaWdodD0iMjAwcHgiIHZpZXdCb3g9IjAgMCA0NDAgMjIwIiB4
+        bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9InJnYmEoMTU1
+        LDE1NSwxNTUsMC4wMSkiIGQ9Ik0wIDBoNDQwdjE5NUgwWiIgLz4KPC9zdmc+"
+              alt=""
+            />
+          </div>
+          <div class="col2">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwcHgiIGhlaWdodD0iMjAwcHgiIHZpZXdCb3g9IjAgMCA0NDAgMjIwIiB4
+        bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9InJnYmEoMTU1
+        LDE1NSwxNTUsMC4wMSkiIGQ9Ik0wIDBoNDQwdjE5NUgwWiIgLz4KPC9zdmc+"
+              alt=""
+            />
+          </div>
+        </div>
+        <p>
+          What happened here? DLL.js lazy loaded an element's children and triggered a function when
+          last item loaded. The code looks like this:
+        </p>
+        <pre><code class="language-javascript">//listening to button click
+var btn = document.querySelector('.btn');
+
+// the target element
+var el = document.querySelector('.testCol1');
+
+// when load is complete, we run this callback function
+function callback(){					
+  // do some animation for the element and all children having data-src attribute
+
+  // add loaded class 
+  el.classList.add('loaded')
+}
+
+// the click handler
+function clickExample(){
+  // if element is not loaded, we initiate dll.js
+  if ( !el.classList.contains('loaded') ){
+    DLL(el, callback);
+  }
+}
+
+// you know the thing
+btn.addEventListener('click', clickExample, false);
+</code></pre>
+      </div>
+
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+
+      <div class="content-wrap onscroll">
+        <h2>Let's do some lazy load on scroll</h2>
+        <p>
+          In this example, we target the parent <code>.img-wrapper</code> element with our function,
+          and DLL lazy loads it and it's inner elements. And now we'll scroll down a bit.
+        </p>
+
+        <div class="columns testCol2 img-wrapper fill">
+          <div class="col2">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwcHgiIGhlaWdodD0iMjAwcHgiIHZpZXdCb3g9IjAgMCA0NDAgMjIwIiB4
+        bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9InJnYmEoMTU1
+        LDE1NSwxNTUsMC4wMSkiIGQ9Ik0wIDBoNDQwdjE5NUgwWiIgLz4KPC9zdmc+"
+              alt=""
+            />
+          </div>
+          <div class="col2">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwcHgiIGhlaWdodD0iMjAwcHgiIHZpZXdCb3g9IjAgMCA0NDAgMjIwIiB4
+        bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9InJnYmEoMTU1
+        LDE1NSwxNTUsMC4wMSkiIGQ9Ik0wIDBoNDQwdjE5NUgwWiIgLz4KPC9zdmc+"
+              alt=""
+            />
+          </div>
+          <div class="col2">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwcHgiIGhlaWdodD0iMjAwcHgiIHZpZXdCb3g9IjAgMCA0NDAgMjIwIiB4
+        bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9InJnYmEoMTU1
+        LDE1NSwxNTUsMC4wMSkiIGQ9Ik0wIDBoNDQwdjE5NUgwWiIgLz4KPC9zdmc+"
+              alt=""
+            />
+          </div>
+          <div class="col2">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwcHgiIGhlaWdodD0iMjAwcHgiIHZpZXdCb3g9IjAgMCA0NDAgMjIwIiB4
+        bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9InJnYmEoMTU1
+        LDE1NSwxNTUsMC4wMSkiIGQ9Ik0wIDBoNDQwdjE5NUgwWiIgLz4KPC9zdmc+"
+              alt=""
+            />
+          </div>
+          <div class="col2">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwcHgiIGhlaWdodD0iMjAwcHgiIHZpZXdCb3g9IjAgMCA0NDAgMjIwIiB4
+        bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9InJnYmEoMTU1
+        LDE1NSwxNTUsMC4wMSkiIGQ9Ik0wIDBoNDQwdjE5NUgwWiIgLz4KPC9zdmc+"
+              alt=""
+            />
+          </div>
+          <div class="col2">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDQwcHgiIGhlaWdodD0iMjAwcHgiIHZpZXdCb3g9IjAgMCA0NDAgMjIwIiB4
+        bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGZpbGw9InJnYmEoMTU1
+        LDE1NSwxNTUsMC4wMSkiIGQ9Ik0wIDBoNDQwdjE5NUgwWiIgLz4KPC9zdmc+"
+              alt=""
+            />
+          </div>
+        </div>
+        <p>
+          What happened here? DLL.js lazy loaded an element with all it's children and triggered a
+          function when last item loaded. The code looks like this:
+        </p>
+        <pre><code class="language-javascript">// the target element
+var el = document.querySelector('.testCol2');
+
+// when load is complete, run this callback function
+function callback(){					
+  //do some animation for the element's children having data-src attribute
+  
+  //add a class to parent element, to make sure things only work once 
+  el.classList.add('.loaded');
+}
+
+// your scroll handler
+function scrollHandler(){
+  //when element is in viewport, we initiate dll.js
+  if ( isElementInViewport(el) && !el.classList.contains('loaded') ){
+    DLL(el, callback);
+  }
+}
+
+// another listener, yeey
+window.addEventListener('scroll', scrollHandler, false);
+</code></pre>
+        <p>
+          Grab the <code>isElementInViewport</code>
+          <a
+            href="https://github.com/thednp/shorter-js/blob/master/src/is/isElementInViewport.js"
+            target="_blank"
+            >right here</a
+          >.
+        </p>
+      </div>
+
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+
+      <div class="content-wrap onscroll">
+        <h2>Let's play with videos</h2>
+        <p>
+          Similar to the above example, but this time we load a bunch of videos. Check notes below
+          to get a glimpse on how it works:
+        </p>
+        <div class="columns testCol3 video-wrapper fill">
+          <div class="col2">
+            <video
+              poster="https://picsum.photos/seed/aegis-video-1/460/260.jpg"
+              autoplay
+              loop
+              muted
+              playsinline
+            >
+              <source data-src="./assets/video/big-buck-bunny-360.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="col2">
+            <video
+              poster="https://picsum.photos/seed/aegis-video-2/460/260.jpg"
+              autoplay
+              loop
+              muted
+              playsinline
+            >
+              <source data-src="./assets/video/sintel-360.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="col2">
+            <video
+              poster="https://picsum.photos/seed/aegis-video-3/460/260.jpg"
+              autoplay
+              loop
+              muted
+              playsinline
+            >
+              <source data-src="./assets/video/flower.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="col2">
+            <video
+              poster="https://picsum.photos/seed/aegis-video-4/460/260.jpg"
+              autoplay
+              loop
+              muted
+              playsinline
+            >
+              <source data-src="./assets/video/big-buck-bunny-720.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+
+        <p>DLL.js will only target videos with the following structure:</p>
+        <pre><code class="language-markup">&lt;video id="myVideo" poster="video/my-video.jpg"&gt;
+  &lt;source data-src="video/my-video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+</code></pre>
+
+        <p>
+          If your content has the right structure, you can do everything else just like the usual:
+        </p>
+        <pre><code class="language-javascript">// grab a video
+var myVideo = document.getElementById('myVideo');
+// initialize for a single video element
+DLL(myVideo, callback);
+
+// OR
+
+// grab a wrapper element
+var myWrapper = document.getElementById('myWrapper');
+// initialize for and element and/or all child elements
+DLL(myWrapper, callback);
+</code></pre>
+        <p>Both of the above produce the same effect.</p>
+      </div>
+
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+
+      <div class="content-wrap">
+        <h2>In case you missed the features</h2>
+        <ul>
+          <li>TypeScript sourced code</li>
+          <li>
+            Lazy load a single element that has <code>data-src</code> attribute, ideally an
+            <code>&lt;img&gt;</code> or a layer element with no child elements
+          </li>
+          <li>With DLL.js works with videos as well. How cool is that?</li>
+          <li>
+            Works for <code>&lt;img&gt;</code> and other elements as well, to update the
+            <code>background-image</code>
+          </li>
+          <li>
+            When an element other than image/video is targeted, it will also lazy load it's child
+            elements having the <code>data-src</code> attribute
+          </li>
+          <li>
+            You can also call DLL to do lazy load for all elements in a page at once, by simply
+            using <code>DLL(document.body);</code>
+          </li>
+          <li>
+            DLL has callback ability and it's triggered when the target element is loaded or it's
+            last element is loaded
+          </li>
+          <li>
+            With a <code>elementInViewport</code> function you can lazy load elements on scroll,
+            like the example above
+          </li>
+          <li>It's super light, around 1Kb in size and you can do so much with it</li>
+          <li>Targets modern browsers; no polyfills required for the core lazy-loading behavior</li>
+        </ul>
+      </div>
+
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+      <div class="clearfix"><br /></div>
+
+      <div class="content-wrap">
+        <h2>I highly recommend</h2>
+        <ul>
+          <li>
+            For SEO reasons, don't use it for content images unless their really big and affect the
+            page load speed
+          </li>
+          <li>
+            Use it wisely and you can achieve higher page load speed while allowing crawlers to
+            cache your images, this can be done using two images: one hidden, with proper
+            <code>src</code> attribute and another one visible with <code>data-src</code> attribute
+          </li>
+          <li>
+            Don't do <code>DLL('body');</code> unless you really want to load the whole page at
+            once, you may want to change what happens with each element alone. Note
+            <code>DLL()</code> without a target does nothing.
+          </li>
+          <li>
+            You may want to add a CSS class to a parent target and check it when a certain event
+            such as scroll is used, you don't want bubbles, right?
+          </li>
+        </ul>
+      </div>
+
+      <!-- FOOTER -->
+      <footer>
+        <div class="content-wrap">
+          <p class="pull-right"><a id="toTop" href="#">Back to top</a></p>
+          <p>2015-2026 &copy; <a href="https://github.com/thednp">thednp</a></p>
+        </div>
+      </footer>
+    </div>
+    <!-- /.site-wrapper -->
+
+    <div class="page-loader">
+      <div class="page-loader-wrap">
+        <img src="./assets/img/loader.gif" alt="loader" />
+        <h1>Hi. I'm DLL.js</h1>
+        <p>lazy loading a random 4K image...</p>
+      </div>
+    </div>
+
+    <!-- JavaScript
+================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+
+    <!-- highlighter -->
+    <script src="./assets/js/prism.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/kute.js@2.2.6/dist/kute.min.js"></script>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

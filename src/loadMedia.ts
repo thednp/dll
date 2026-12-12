@@ -8,7 +8,7 @@ import {
   on,
   removeAttribute,
   setElementStyle,
-} from "@thednp/shorty";
+} from "./dom.ts";
 import dataSRC from "./dataSRC.ts";
 import type { CallbackFunction, LoadMediaTarget } from "./types.ts";
 import { isImage, isSource, isVideo } from "./utils.ts";
@@ -25,10 +25,9 @@ const loadMedia = (mediaElement: LoadMediaTarget, imageCallback?: CallbackFuncti
 
   const isSOURCE = isSource(mediaElement);
   const loadEv = isSOURCE ? loadstartEvent : loadEvent;
-  const newVideo = isSOURCE ? (createElement("VIDEO") as HTMLVideoElement) : null;
-  const mediaObject = createElement(isSOURCE ? "SOURCE" : "IMG") as HTMLImageElement &
-    HTMLSourceElement;
-  const loadTarget: HTMLElement = isSOURCE ? (newVideo as HTMLElement) : mediaObject;
+  const newVideo = isSOURCE ? createElement("video") : null;
+  const mediaObject = createElement(isSOURCE ? "source" : "img");
+  const loadTarget = isSOURCE ? (newVideo as HTMLVideoElement) : mediaObject;
 
   let failed = false;
   const loadWrapper = () => {

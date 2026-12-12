@@ -12,12 +12,12 @@ export default defineConfig({
     "*": "vp check --fix",
   },
   fmt: {
-    ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**"],
+    ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**", "demo/public/**"],
   },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
-    ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**"],
+    ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**", "demo/public/**"],
     options: { typeAware: true, typeCheck: true },
   },
   server: {
@@ -52,16 +52,15 @@ export default defineConfig({
       // IIFE (banner only on this format)
       format: "iife",
       banner: miniBanner.replace("$package", "IIFE"),
-      entry: resolve(__dirname, "src/index.ts"),
-      deps: {
-        // The browser bundle must be self-contained: bundle runtime deps
-        // instead of expecting a `_thednp_shorty` global from the page.
-        // (ESM/CJS entries keep `@thednp/shorty` external for npm consumers.)
-        alwaysBundle: ["@thednp/shorty"],
-      },
+      // Default-only browser entry: keeps the `DLL` global callable even
+      // though the ESM entry also exports `version` (see src/browser.ts).
+      entry: resolve(__dirname, "src/browser.ts"),
       outputOptions: {
         codeSplitting: false,
         entryFileNames: "index.js",
+        // The browser global must be the callable itself, not a namespace
+        // object ({ default, version }) — `window.DLL()` has to work.
+        exports: "default",
         comments: false,
         globals: {
           [pkg.name]: NAME,

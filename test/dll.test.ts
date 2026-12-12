@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import bundleCode from "../dist/index.js?raw";
 import DLL from "../src/index.ts";
+import BrowserDLL from "../src/browser.ts";
 import loadMedia from "../src/loadMedia.ts";
 import getMediaElements from "../src/getMediaElements.ts";
 import dataSRC from "../src/dataSRC.ts";
-import Version from "../src/version.ts";
+import { version } from "../src/version.ts";
 import { isImage, isSource, isVideo } from "../src/utils.ts";
 import pkg from "../package.json" with { type: "JSON" };
 
@@ -42,8 +43,12 @@ describe("DLL", () => {
     expect(typeof DLL).toBe("function");
   });
 
+  test("browser entry re-exports the default callable", () => {
+    expect(BrowserDLL).toBe(DLL);
+  });
+
   test("exports the package version and data-src constant", () => {
-    expect(Version).toBe(pkg.version);
+    expect(version).toBe(pkg.version);
     expect(dataSRC).toBe("data-src");
   });
 
@@ -146,6 +151,18 @@ describe("DLL", () => {
     DLL("#c", "not-a-function" as never);
     expect(() => fire(probes("IMG")[0], "load")).not.toThrow();
     expect((document.querySelector("#t") as HTMLImageElement).getAttribute("src")).toBe("pic.jpg");
+  });
+
+  test("accepts an Element target directly", () => {
+    document.body.innerHTML = `<div id="c"><img id="t" data-src="pic.jpg" alt=""></div>`;
+    const { probes, fire } = captureCreatedElements();
+    const callback = vi.fn();
+
+    DLL(document.querySelector("#c") as Element, callback);
+    fire(probes("IMG")[0], "load");
+
+    expect((document.querySelector("#t") as HTMLImageElement).getAttribute("src")).toBe("pic.jpg");
+    expect(callback).toHaveBeenCalledTimes(1);
   });
 
   test("no-ops for an unmatched selector", () => {
@@ -294,5 +311,11 @@ describe("element type guards", () => {
     expect(isImage(null)).toBe(false);
     expect(isSource(undefined)).toBe(false);
     expect(isVideo("video")).toBe(false);
+  });
+
+  test("reject SVG elements (no offsetWidth)", () => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    expect(isImage(svg)).toBe(false);
+    expect(isVideo(svg)).toBe(false);
   });
 });

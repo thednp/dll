@@ -1,4 +1,42 @@
-import { createElement, getAttribute, isFunction, isHTMLElement, loadEvent, loadstartEvent, off, on, querySelector, querySelectorAll, removeAttribute, setElementStyle } from "@thednp/shorty";
+// src/dom.ts
+/**
+* Minimal DOM helpers vendored from `@thednp/shorty` (only the subset DLL
+* uses), so the package has no runtime dependencies. Nothing here touches
+* `document` at module load, so importing DLL is SSR-safe; calling it still
+* requires a DOM.
+*/
+const loadEvent = "load";
+const loadstartEvent = "loadstart";
+function isFunction(value) {
+	return typeof value === "function";
+}
+function isHTMLElement(target) {
+	return target instanceof Element && "offsetWidth" in target;
+}
+function createElement(tagName) {
+	return document.createElement(tagName);
+}
+function querySelector(selector) {
+	return typeof selector === "string" ? document.querySelector(selector) : selector;
+}
+function querySelectorAll(selector, source) {
+	return [...(source ?? document).querySelectorAll(selector)];
+}
+function getAttribute(element, attribute) {
+	return element.getAttribute(attribute);
+}
+function removeAttribute(element, attribute) {
+	element.removeAttribute(attribute);
+}
+function setElementStyle(element, styles) {
+	Object.assign(element.style, styles);
+}
+function on(element, eventName, listener) {
+	element.addEventListener(eventName, listener);
+}
+function off(element, eventName, listener) {
+	element.removeEventListener(eventName, listener);
+}
 // src/dataSRC.ts
 /** Global namespace for the `data-src` attribute. */
 const dataSRC = "data-src";
@@ -18,8 +56,8 @@ const loadMedia = (mediaElement, imageCallback) => {
 	if (!src) return;
 	const isSOURCE = isSource(mediaElement);
 	const loadEv = isSOURCE ? loadstartEvent : loadEvent;
-	const newVideo = isSOURCE ? createElement("VIDEO") : null;
-	const mediaObject = createElement(isSOURCE ? "SOURCE" : "IMG");
+	const newVideo = isSOURCE ? createElement("video") : null;
+	const mediaObject = createElement(isSOURCE ? "source" : "img");
 	const loadTarget = isSOURCE ? newVideo : mediaObject;
 	let failed = false;
 	const loadWrapper = () => {
@@ -64,6 +102,8 @@ const getMediaElements = (source) => {
 	if (elementSRC && matchedSelectors) return [source, ...matchedSelectors];
 	return [...querySelectorAll(`[${dataSRC}]`)];
 };
+// src/version.ts
+const version = "1.0.12";
 // src/index.ts
 /**
 * Lazy load one or more items with `data-src` attribute.
@@ -84,6 +124,6 @@ const DLL = (target, callback) => {
 		else loadMedia(x);
 	});
 };
-export { DLL as default };
+export { DLL as default, version };
 
 //# sourceMappingURL=index.mjs.map

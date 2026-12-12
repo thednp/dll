@@ -1,8 +1,11 @@
-import { isFunction, querySelector } from "@thednp/shorty";
+import { isFunction, querySelector } from "./dom.ts";
 
 import loadMedia from "./loadMedia.ts";
 import getMediaElements from "./getMediaElements.ts";
 import type { CallbackFunction } from "./types.ts";
+
+export { version } from "./version.ts";
+
 /**
  * Lazy load one or more items with `data-src` attribute.
  * * target can be  `<img>` | `<video>` | `Element`
@@ -32,4 +35,4 @@ const DLL = (target: Element | string, callback?: CallbackFunction) => {
   }
 };
 
-export default DLL;
+export { DLL as default };

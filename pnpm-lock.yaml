@@ -20,10 +20,6 @@ overrides:
 importers:
 
   .:
-    dependencies:
-      '@thednp/shorty':
-        specifier: ^2.1.2
-        version: 2.1.2
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -462,9 +458,6 @@ packages:
     engines: {node: '>=12', npm: '>=6'}
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
-
-  '@thednp/shorty@2.1.2':
-    resolution: {integrity: sha512-oVHYSS16XC/mtwuUBUMMDzV1K9kw+0R/lnlBRbxlz8hPZifSP6ie1uBQ8MN4c56+JUlQCbITjfM4Hg7rWaPaXg==}
 
   '@tsrs/darwin-arm64@7.1.0-rc.1':
     resolution: {integrity: sha512-gJ/897Ua83wKmqt0Lw/z4H5rPG7UaxPUG5W8aeKj5cMjHZooBhCjF+16OxU8D+AdAsOOjeOpMZVTQF9PRfAMFA==}
@@ -1481,8 +1474,6 @@ snapshots:
   '@testing-library/user-event@14.6.15(@testing-library/dom@10.4.2)':
     dependencies:
       '@testing-library/dom': 10.4.2
-
-  '@thednp/shorty@2.1.2': {}
 
   '@tsrs/darwin-arm64@7.1.0-rc.1':
     optional: true

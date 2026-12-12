@@ -1,4 +1,5 @@
 type CallbackFunction = (...args: unknown[]) => void;
+export declare const version: string;
 /**
  * Lazy load one or more items with `data-src` attribute.
  * * target can be  `<img>` | `<video>` | `Element`

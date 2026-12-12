@@ -47,17 +47,14 @@
   },
   "scripts": {
     "prepare": "vp config",
-    "dev": "vpr build && CHOKIDAR_USEPOLLING=1 vp dev docs",
+    "dev": "vp dev demo",
     "pre-test": "vpr clean-coverage",
     "clean-coverage": "rm -rf coverage .nyc_output",
     "test": "vpr pre-test && vp test",
     "test:watch": "vpr pre-test && vp test watch",
-    "build": "vp pack && vpr build-docs",
-    "build-docs": "cp dist/index.js docs/assets/js/dll.js && cp dist/index.js.map docs/assets/js/dll.js.map",
-    "prepublishOnly": "vp up --latest && vpr build && vp check --fix"
-  },
-  "dependencies": {
-    "@thednp/shorty": "^2.1.2"
+    "build": "vp pack && vpr build-demo",
+    "prepublishOnly": "vp up --latest && vpr build && vp check --fix",
+    "build-demo": "vp build demo"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

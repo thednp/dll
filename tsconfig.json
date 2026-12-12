@@ -27,6 +27,6 @@
       "~/*": ["./src/*"]
     }
   },
-  "include": ["src/*", "src/**/*", "test/**/*"],
+  "include": ["src/*", "src/**/*", "test/**/*", "demo/**/*"],
   "exclude": ["node_modules", "experiments", "coverage", "dist"]
 }

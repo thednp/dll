@@ -1,4 +1,4 @@
-import { isHTMLElement } from "@thednp/shorty";
+import { isHTMLElement } from "./dom.ts";
 
 export const isVideo = (target: unknown): target is HTMLVideoElement =>
   isHTMLElement(target) && target.tagName === "VIDEO";
