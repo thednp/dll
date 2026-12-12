@@ -30,6 +30,9 @@ jobs:
       - name: Build
         run: vp pack
 
+      - name: Test
+        run: vp test
+
       - name: Publish to npm
         run: vp pm publish --provenance --access public --no-git-checks # --access public for new/public packages
         env:

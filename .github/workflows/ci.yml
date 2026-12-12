@@ -48,3 +48,8 @@ jobs:
 
       - name: Test
         run: vp test
+
+      - name: Upload coverage report to Coveralls
+        uses: coverallsapp/github-action@master
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
