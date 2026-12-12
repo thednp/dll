@@ -20,14 +20,15 @@ import { isImage, isSource, isVideo } from "./utils.ts";
  * @param imageCallback callback function
  */
 const loadMedia = (mediaElement: LoadMediaTarget, imageCallback?: CallbackFunction) => {
+  const src = getAttribute(mediaElement, dataSRC);
+  if (!src) return;
+
   const isSOURCE = isSource(mediaElement);
   const loadEv = isSOURCE ? loadstartEvent : loadEvent;
   const newVideo = isSOURCE ? createElement("VIDEO") : null;
-  const mediaObject = createElement(isSOURCE ? "SOURCE" : "IMG");
-  const loadTarget = isSOURCE ? newVideo : mediaObject;
-  const src = getAttribute(mediaElement, dataSRC);
-
-  if (!loadTarget || !src) return;
+  const mediaObject = createElement(isSOURCE ? "SOURCE" : "IMG") as HTMLImageElement &
+    HTMLSourceElement;
+  const loadTarget = isSOURCE ? (newVideo as HTMLElement) : mediaObject;
 
   const loadWrapper = () => {
     // 'HTMLImageElement' | 'HTMLSourceElement'
@@ -49,10 +50,8 @@ const loadMedia = (mediaElement: LoadMediaTarget, imageCallback?: CallbackFuncti
 
   on(loadTarget, loadEv, loadWrapper);
 
-  if (isImage(mediaObject) || isSource(mediaObject)) {
-    mediaObject.src = src;
-    if (newVideo) newVideo.append(mediaObject);
-  }
+  mediaObject.src = src;
+  if (newVideo) newVideo.append(mediaObject);
 };
 
 export default loadMedia;

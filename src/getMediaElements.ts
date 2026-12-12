@@ -26,11 +26,8 @@ const getMediaElements = (source?: Element) => {
   if (elementSRC && matchedSelectors) {
     return [source, ...matchedSelectors];
   }
-  if (!elementSRC && !matchedSelectors) {
-    return [...querySelectorAll<HTMLElement>(`[${dataSRC}]`)];
-  }
-
-  return null;
+  // No matches on or under the source: fall back to the whole document.
+  return [...querySelectorAll<HTMLElement>(`[${dataSRC}]`)];
 };
 
 export default getMediaElements;

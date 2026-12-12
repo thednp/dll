@@ -14,13 +14,13 @@ const isImage = (target) => (0, _thednp_shorty.isHTMLElement)(target) && target.
 * @param imageCallback callback function
 */
 const loadMedia = (mediaElement, imageCallback) => {
+	const src = (0, _thednp_shorty.getAttribute)(mediaElement, dataSRC);
+	if (!src) return;
 	const isSOURCE = isSource(mediaElement);
 	const loadEv = isSOURCE ? _thednp_shorty.loadstartEvent : _thednp_shorty.loadEvent;
 	const newVideo = isSOURCE ? (0, _thednp_shorty.createElement)("VIDEO") : null;
 	const mediaObject = (0, _thednp_shorty.createElement)(isSOURCE ? "SOURCE" : "IMG");
 	const loadTarget = isSOURCE ? newVideo : mediaObject;
-	const src = (0, _thednp_shorty.getAttribute)(mediaElement, dataSRC);
-	if (!loadTarget || !src) return;
 	const loadWrapper = () => {
 		if (isImage(mediaElement) || isSource(mediaElement)) {
 			mediaElement.src = src;
@@ -33,10 +33,8 @@ const loadMedia = (mediaElement, imageCallback) => {
 		(0, _thednp_shorty.off)(loadTarget, loadEv, loadWrapper);
 	};
 	(0, _thednp_shorty.on)(loadTarget, loadEv, loadWrapper);
-	if (isImage(mediaObject) || isSource(mediaObject)) {
-		mediaObject.src = src;
-		if (newVideo) newVideo.append(mediaObject);
-	}
+	mediaObject.src = src;
+	if (newVideo) newVideo.append(mediaObject);
 };
 // src/getMediaElements.ts
 /**
@@ -52,8 +50,7 @@ const getMediaElements = (source) => {
 	if (elementSRC && !matchedSelectors) return [source];
 	if (!elementSRC && matchedSelectors) return [...matchedSelectors];
 	if (elementSRC && matchedSelectors) return [source, ...matchedSelectors];
-	if (!elementSRC && !matchedSelectors) return [...(0, _thednp_shorty.querySelectorAll)(`[${dataSRC}]`)];
-	return null;
+	return [...(0, _thednp_shorty.querySelectorAll)(`[${dataSRC}]`)];
 };
 // src/index.ts
 /**

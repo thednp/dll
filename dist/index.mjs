@@ -14,13 +14,13 @@ const isImage = (target) => isHTMLElement(target) && target.tagName === "IMG";
 * @param imageCallback callback function
 */
 const loadMedia = (mediaElement, imageCallback) => {
+	const src = getAttribute(mediaElement, dataSRC);
+	if (!src) return;
 	const isSOURCE = isSource(mediaElement);
 	const loadEv = isSOURCE ? loadstartEvent : loadEvent;
 	const newVideo = isSOURCE ? createElement("VIDEO") : null;
 	const mediaObject = createElement(isSOURCE ? "SOURCE" : "IMG");
 	const loadTarget = isSOURCE ? newVideo : mediaObject;
-	const src = getAttribute(mediaElement, dataSRC);
-	if (!loadTarget || !src) return;
 	const loadWrapper = () => {
 		if (isImage(mediaElement) || isSource(mediaElement)) {
 			mediaElement.src = src;
@@ -33,10 +33,8 @@ const loadMedia = (mediaElement, imageCallback) => {
 		off(loadTarget, loadEv, loadWrapper);
 	};
 	on(loadTarget, loadEv, loadWrapper);
-	if (isImage(mediaObject) || isSource(mediaObject)) {
-		mediaObject.src = src;
-		if (newVideo) newVideo.append(mediaObject);
-	}
+	mediaObject.src = src;
+	if (newVideo) newVideo.append(mediaObject);
 };
 // src/getMediaElements.ts
 /**
@@ -52,8 +50,7 @@ const getMediaElements = (source) => {
 	if (elementSRC && !matchedSelectors) return [source];
 	if (!elementSRC && matchedSelectors) return [...matchedSelectors];
 	if (elementSRC && matchedSelectors) return [source, ...matchedSelectors];
-	if (!elementSRC && !matchedSelectors) return [...querySelectorAll(`[${dataSRC}]`)];
-	return null;
+	return [...querySelectorAll(`[${dataSRC}]`)];
 };
 // src/index.ts
 /**

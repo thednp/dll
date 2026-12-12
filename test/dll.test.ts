@@ -167,18 +167,14 @@ describe("DLL", () => {
 });
 
 describe("loadMedia", () => {
-  test("bails without wiring anything when the element has no data-src", () => {
+  test("returns without probing when the element has no data-src", () => {
     document.body.innerHTML = `<img id="t" alt="">`;
-    const { created, fire } = captureCreatedElements();
+    const { created } = captureCreatedElements();
     const callback = vi.fn();
 
     loadMedia(document.querySelector("#t") as HTMLImageElement, callback);
 
-    // The probe element is created before the src check, but no listener is
-    // attached and its src is never set — firing load on it does nothing.
-    expect(created).toHaveLength(1);
-    expect((created[0] as HTMLImageElement).getAttribute("src")).toBeNull();
-    fire(created[0], "load");
+    expect(created).toHaveLength(0);
     expect(callback).not.toHaveBeenCalled();
     expect((document.querySelector("#t") as HTMLImageElement).getAttribute("src")).toBeNull();
   });
