@@ -20,6 +20,18 @@ export default defineConfig({
     ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**"],
     options: { typeAware: true, typeCheck: true },
   },
+  test: {
+    // Vitest v4 compatibility: preserve mock call history.
+    // https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+    clearMocks: false,
+    environment: "happy-dom",
+    coverage: {
+      provider: "istanbul",
+      reporter: ["html", "text", "lcov"],
+      enabled: true,
+      include: ["src/**/*"],
+    },
+  },
   base: "./",
   resolve: {
     alias: {

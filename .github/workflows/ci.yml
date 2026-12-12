@@ -45,3 +45,6 @@ jobs:
 
       - name: Build
         run: vp pack
+
+      - name: Test
+        run: vp test

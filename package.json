@@ -47,7 +47,9 @@
     "prepare": "vp config",
     "pre-test": "vpr clean-coverage",
     "clean-coverage": "rm -rf coverage .nyc_output",
-    "format": "vp fmt src",
+    "test": "vpr pre-test && vp test",
+    "test:watch": "vpr pre-test && vp test watch",
+    "format": "vp fmt src test",
     "lint": "vpr lint:types && vpr lint:ts",
     "lint:ts": "vp lint src",
     "lint:types": "tsc --noEmit",
@@ -60,7 +62,9 @@
     "@thednp/shorty": "^2.1.2"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-istanbul": "catalog:",
+    "happy-dom": "^21.0.4",
     "typescript": "7.1.0-beta",
     "vite-plus": "catalog:"
   }

@@ -10,7 +10,10 @@ import dataSRC from "./dataSRC.ts";
  */
 const getMediaElements = (source?: Element) => {
   // element chidlren with data-src attribute
-  const matchedSelectors = querySelectorAll<HTMLElement>(`[${dataSRC}]`, source);
+  // Note: querySelectorAll returns an empty list (truthy) when nothing
+  // matches, so normalize to null for the branching below to work as written.
+  const matched = querySelectorAll<HTMLElement>(`[${dataSRC}]`, source);
+  const matchedSelectors = matched && matched.length > 0 ? matched : null;
   // element has own data-src attribute
   const elementSRC = source && getAttribute(source, dataSRC);
 

@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Test suite (`test/dll.test.ts`) running on happy-dom via `vp test`, with
+  Istanbul coverage configured in `vite.config.ts`. happy-dom never fires
+  `load` for probe images, so tests capture the detached probe elements
+  `loadMedia` creates and dispatch `load`/`loadstart` manually.
+
+### Fixed
+
+- `getMediaElements` empty-match handling: Shorty's `querySelectorAll`
+  returns an empty (truthy) list instead of `null`, which made the
+  self-element and document-wide fallback branches unreachable. Matches are
+  now normalized by length, restoring the intended behavior (a target with
+  no `data-src` matches anywhere in the document loads those elements).
+
 ## [1.0.12] - 2026-12-11
 
 ### Changed

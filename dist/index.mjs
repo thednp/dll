@@ -46,7 +46,8 @@ const loadMedia = (mediaElement, imageCallback) => {
 * @param source
 */
 const getMediaElements = (source) => {
-	const matchedSelectors = querySelectorAll(`[${dataSRC}]`, source);
+	const matched = querySelectorAll(`[${dataSRC}]`, source);
+	const matchedSelectors = matched && matched.length > 0 ? matched : null;
 	const elementSRC = source && getAttribute(source, "data-src");
 	if (elementSRC && !matchedSelectors) return [source];
 	if (!elementSRC && matchedSelectors) return [...matchedSelectors];

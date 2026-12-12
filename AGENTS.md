@@ -17,6 +17,7 @@ Double Lazy Load for Images, Videos and Background Images.
 - `src/types.ts`
 - `src/utils.ts`
 - `src/version.ts`
+- `test/dll.test.ts`: happy-dom test suite. Probe `load`/`loadstart` events are dispatched manually on elements captured via a `document.createElement` spy (happy-dom never fires `load` itself).
 - `vite.config.ts`: Vite+ build, check, test, and staged-file configuration (single config; no separate vitest/tsdown config).
 - `dist/`: generated bundles; never edit by hand.
 
@@ -27,6 +28,7 @@ Double Lazy Load for Images, Videos and Background Images.
 | Install deps               | `vp install`     |
 | Format + lint + type check | `vp check`       |
 | Auto-fix                   | `vp check --fix` |
+| Test (happy-dom)           | `vp test`        |
 | Build                      | `vp pack`        |
 
 ## Conventions
@@ -38,8 +40,8 @@ Double Lazy Load for Images, Videos and Background Images.
 
 ## Publish Check
 
-- [ ] No `istanbul ignore` comments in `dist/` (stripCoverageDirectives plugin in `vite.config.ts` handles build-time stripping).
-- [ ] `vp check`, `vp pack` pass. No test suite yet — add one before claiming coverage.
+- [ ] No `istanbul ignore` comments in `dist/`.
+- [ ] `vp check`, `vp test`, `vp pack` pass.
 - [ ] Version bumped in `package.json` and `CHANGELOG.md` updated.
 - [ ] CI uses `voidzero-dev/setup-vp` with `vp check` / `vp pack`; no Deno steps.
 - [ ] Install docs list, in order: `npm install`, `pnpm add`, `bun add`, `vp add`.
