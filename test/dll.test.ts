@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
+import bundleCode from "../dist/index.js?raw";
 import DLL from "../src/index.ts";
 import loadMedia from "../src/loadMedia.ts";
 import getMediaElements from "../src/getMediaElements.ts";
@@ -214,6 +215,29 @@ describe("getMediaElements", () => {
   test("returns an empty array when nothing matches anywhere", () => {
     document.body.innerHTML = `<div id="c"></div>`;
     expect(getMediaElements(document.querySelector("#c") as HTMLElement)).toEqual([]);
+  });
+});
+
+describe("dist IIFE bundle", () => {
+  // Regression guard: the browser bundle must be self-contained (runtime
+  // deps bundled via `deps.alwaysBundle`), otherwise it expects a
+  // `_thednp_shorty` global from the page and `DLL` is never defined.
+  // Requires `vp pack` to have run (CI order: check -> pack -> test).
+  test("defines the DLL global and lazy-loads through it", () => {
+    window.eval(bundleCode);
+
+    const GlobalDLL = (window as unknown as { DLL?: typeof DLL }).DLL;
+    expect(typeof GlobalDLL).toBe("function");
+
+    document.body.innerHTML = `<div id="c"><img id="t" data-src="pic.jpg" alt=""></div>`;
+    const { probes, fire } = captureCreatedElements();
+    const callback = vi.fn();
+
+    GlobalDLL?.("#c", callback);
+    fire(probes("IMG")[0], "load");
+
+    expect((document.querySelector("#t") as HTMLImageElement).getAttribute("src")).toBe("pic.jpg");
+    expect(callback).toHaveBeenCalledTimes(1);
   });
 });
 

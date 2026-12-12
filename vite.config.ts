@@ -53,6 +53,12 @@ export default defineConfig({
       format: "iife",
       banner: miniBanner.replace("$package", "IIFE"),
       entry: resolve(__dirname, "src/index.ts"),
+      deps: {
+        // The browser bundle must be self-contained: bundle runtime deps
+        // instead of expecting a `_thednp_shorty` global from the page.
+        // (ESM/CJS entries keep `@thednp/shorty` external for npm consumers.)
+        alwaysBundle: ["@thednp/shorty"],
+      },
       outputOptions: {
         codeSplitting: false,
         entryFileNames: "index.js",
