@@ -20,6 +20,15 @@ export default defineConfig({
     ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**"],
     options: { typeAware: true, typeCheck: true },
   },
+  server: {
+    watch: {
+      // The docs dev server (`vp dev docs`) polls instead of using inotify:
+      // the shared watcher budget on this machine is easily exhausted by the
+      // editor + other dev servers (ENOSPC), and the docs tree is tiny.
+      usePolling: true,
+      interval: 300,
+    },
+  },
   test: {
     // Vitest v4 compatibility: preserve mock call history.
     // https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
