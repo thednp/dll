@@ -20,15 +20,6 @@ export default defineConfig({
     ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**", "demo/public/**"],
     options: { typeAware: true, typeCheck: true },
   },
-  server: {
-    watch: {
-      // The docs dev server (`vp dev docs`) polls instead of using inotify:
-      // the shared watcher budget on this machine is easily exhausted by the
-      // editor + other dev servers (ENOSPC), and the docs tree is tiny.
-      usePolling: true,
-      interval: 300,
-    },
-  },
   test: {
     // Vitest v4 compatibility: preserve mock call history.
     // https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
@@ -52,15 +43,10 @@ export default defineConfig({
       // IIFE (banner only on this format)
       format: "iife",
       banner: miniBanner.replace("$package", "IIFE"),
-      // Default-only browser entry: keeps the `DLL` global callable even
-      // though the ESM entry also exports `version` (see src/browser.ts).
       entry: resolve(__dirname, "src/browser.ts"),
       outputOptions: {
         codeSplitting: false,
         entryFileNames: "index.js",
-        // The browser global must be the callable itself, not a namespace
-        // object ({ default, version }) — `window.DLL()` has to work.
-        exports: "default",
         comments: false,
         globals: {
           [pkg.name]: NAME,
@@ -92,7 +78,6 @@ export default defineConfig({
         },
       },
     },
-    // No CJS build: the package is ESM-only (plus the self-contained IIFE
-    // browser bundle above).
+    // No CJS build: packages are ESM-only (plus IIFE/UMD browser bundle).
   ],
 });

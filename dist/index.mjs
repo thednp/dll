@@ -103,7 +103,7 @@ const getMediaElements = (source) => {
 	return [...querySelectorAll(`[${dataSRC}]`)];
 };
 // src/version.ts
-const version = "1.0.12";
+const version = "1.1.0";
 // src/index.ts
 /**
 * Lazy load one or more items with `data-src` attribute.

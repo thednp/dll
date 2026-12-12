@@ -1,6 +1,6 @@
 {
   "name": "@thednp/dll",
-  "version": "1.0.12",
+  "version": "1.1.0",
   "description": "Double Lazy Load for Images, Videos and Background Images.",
   "keywords": [
     "dll",
@@ -38,8 +38,7 @@
       "types": "./dist/index.d.mts",
       "import": "./dist/index.mjs",
       "default": "./dist/index.mjs"
-    },
-    "./package.json": "./package.json"
+    }
   },
   "publishConfig": {
     "access": "public",
@@ -47,13 +46,13 @@
   },
   "scripts": {
     "prepare": "vp config",
-    "dev": "vp dev demo",
     "pre-test": "vpr clean-coverage",
     "clean-coverage": "rm -rf coverage .nyc_output",
     "test": "vpr pre-test && vp test",
     "test:watch": "vpr pre-test && vp test watch",
     "build": "vp pack && vpr build-demo",
     "prepublishOnly": "vp up --latest && vpr build && vp check --fix",
+    "dev": "vp dev demo",
     "build-demo": "vp build demo"
   },
   "devDependencies": {

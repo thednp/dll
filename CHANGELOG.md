@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-12
+
 ### Added
 
 - Test suite (`test/dll.test.ts`) running on happy-dom via `vp test`, with
@@ -26,6 +28,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   self-element and document-wide fallback branches unreachable. Matches are
   now normalized by length, restoring the intended behavior (a target with
   no `data-src` matches anywhere in the document loads those elements).
+- IIFE browser bundle is self-contained and callable again: with the Vite+
+  migration it externalized `@thednp/shorty` as a guessed `_thednp_shorty`
+  global, so `window.DLL` was undefined in browsers (the demo loaded
+  nothing). Runtime deps were bundled for that build; after vendoring (next
+  section) there are none left to bundle.
+
+### Changed
+
+- Vendored the subset of `@thednp/shorty` DLL uses into `src/dom.ts` and
+  dropped the runtime dependency entirely — importing DLL no longer touches
+  `document` at module load (SSR-safe to import; calling it still needs a DOM).
+- Demo rebuilt as a Vite app in `demo/` (`vp dev demo` serves it with live
+  `src/` imports; `vp build demo` emits the static site into `docs/`).
+  Sample videos are now self-hosted under `demo/public/assets/video/`
+  instead of hotlinked.
+- Docs dev server polls (`server.watch.usePolling`) instead of inotify,
+  avoiding `ENOSPC` watcher errors on machines with an exhausted watcher
+  budget.
 
 ### Removed
 
