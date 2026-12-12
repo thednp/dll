@@ -35,7 +35,6 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",
-      "require": "./dist/index.cjs",
       "import": "./dist/index.mjs"
     }
   },

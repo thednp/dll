@@ -34,7 +34,10 @@ const loadMedia = (mediaElement, imageCallback) => {
 	};
 	on(loadTarget, loadEv, loadWrapper);
 	mediaObject.src = src;
-	if (newVideo) newVideo.append(mediaObject);
+	if (newVideo) {
+		newVideo.append(mediaObject);
+		newVideo.load();
+	}
 };
 // src/getMediaElements.ts
 /**

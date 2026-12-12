@@ -25,10 +25,10 @@ const loadMedia = (mediaElement: LoadMediaTarget, imageCallback?: CallbackFuncti
 
   const isSOURCE = isSource(mediaElement);
   const loadEv = isSOURCE ? loadstartEvent : loadEvent;
-  const newVideo = isSOURCE ? createElement("VIDEO") : null;
+  const newVideo = isSOURCE ? (createElement("VIDEO") as HTMLVideoElement) : null;
   const mediaObject = createElement(isSOURCE ? "SOURCE" : "IMG") as HTMLImageElement &
     HTMLSourceElement;
-  const loadTarget = isSOURCE ? (newVideo as HTMLElement) : mediaObject;
+  const loadTarget: HTMLElement = isSOURCE ? (newVideo as HTMLElement) : mediaObject;
 
   const loadWrapper = () => {
     // 'HTMLImageElement' | 'HTMLSourceElement'
@@ -51,7 +51,13 @@ const loadMedia = (mediaElement: LoadMediaTarget, imageCallback?: CallbackFuncti
   on(loadTarget, loadEv, loadWrapper);
 
   mediaObject.src = src;
-  if (newVideo) newVideo.append(mediaObject);
+  if (newVideo) {
+    newVideo.append(mediaObject);
+    // A detached <video> does not always start fetching (and firing
+    // `loadstart`) when a <source> is appended — some browsers only run
+    // resource selection after an explicit load() call.
+    newVideo.load();
+  }
 };
 
 export default loadMedia;

@@ -34,7 +34,10 @@ const loadMedia = (mediaElement, imageCallback) => {
 	};
 	(0, _thednp_shorty.on)(loadTarget, loadEv, loadWrapper);
 	mediaObject.src = src;
-	if (newVideo) newVideo.append(mediaObject);
+	if (newVideo) {
+		newVideo.append(mediaObject);
+		newVideo.load();
+	}
 };
 // src/getMediaElements.ts
 /**
