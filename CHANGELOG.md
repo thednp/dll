@@ -22,6 +22,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now normalized by length, restoring the intended behavior (a target with
   no `data-src` matches anywhere in the document loads those elements).
 
+### Removed
+
+- **Breaking:** CommonJS support. The `dist/index.cjs` bundle (and its
+  `.d.cts` declarations) and the `require` export condition are gone; the
+  package is now ESM-only (`dist/index.mjs`) plus the self-contained IIFE
+  browser bundle (`dist/index.js`).
+
 ## [1.0.12] - 2026-12-11
 
 ### Changed

@@ -6,7 +6,7 @@ Double Lazy Load for Images, Videos and Background Images.
 
 - Published on GitHub: yes (has .git)
 - Default branch: `master`
-- Entry: `src/index.ts` → `dist/index.js` (IIFE/UMD), `dist/index.mjs` (ESM), `dist/index.cjs` (CJS), `dist/index.d.mts` / `dist/index.d.cts`
+- Entry: `src/index.ts` → `dist/index.js` (IIFE browser bundle), `dist/index.mjs` (ESM), `dist/index.d.mts`. ESM-only: no CJS build or `require` export.
 
 ## Project Map
 

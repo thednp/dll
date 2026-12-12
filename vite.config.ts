@@ -93,25 +93,7 @@ export default defineConfig({
         },
       },
     },
-    // CJS
-    {
-      format: "cjs",
-      platform: "node",
-      entry: resolve(__dirname, "src/index.ts"),
-      target: "esnext",
-      sourcemap: true,
-      dts: {
-        sourcemap: true,
-        sideEffects: false,
-      },
-      outExtensions: () => ({ js: ".cjs", dts: ".d.cts" }),
-      outputOptions: {
-        codeSplitting: false,
-        comments: { legal: true, annotation: true, jsdoc: true },
-        globals: {
-          [pkg.name]: NAME,
-        },
-      },
-    },
+    // No CJS build: the package is ESM-only (plus the self-contained IIFE
+    // browser bundle above).
   ],
 });

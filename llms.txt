@@ -28,8 +28,8 @@ Behavior:
 - The optional callback fires once, after the last matched element loads.
 - Runtime dependency: `@thednp/shorty`.
 
-Entry points: dist/index.mjs (ESM), dist/index.cjs (CJS), dist/index.js
-(browser global DLL, IIFE), types in dist/index.d.mts / dist/index.d.cts.
+Entry points: dist/index.mjs (ESM; the package is ESM-only, no CJS),
+dist/index.js (browser global DLL, IIFE), types in dist/index.d.mts.
 
 Development: Vite+ (`vp install`, `vp check`, `vp test`, `vp pack`). Tests
 run in happy-dom and dispatch probe `load` events manually; see
