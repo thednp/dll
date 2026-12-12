@@ -30,25 +30,36 @@ const loadMedia = (mediaElement: LoadMediaTarget, imageCallback?: CallbackFuncti
     HTMLSourceElement;
   const loadTarget: HTMLElement = isSOURCE ? (newVideo as HTMLElement) : mediaObject;
 
+  let failed = false;
   const loadWrapper = () => {
-    // 'HTMLImageElement' | 'HTMLSourceElement'
-    if (isImage(mediaElement) || isSource(mediaElement)) {
-      mediaElement.src = src;
-      if (isSource(mediaElement)) {
-        if (isVideo(mediaElement.parentElement)) {
-          mediaElement.parentElement.load();
+    if (!failed) {
+      // 'HTMLImageElement' | 'HTMLSourceElement'
+      if (isImage(mediaElement) || isSource(mediaElement)) {
+        mediaElement.src = src;
+        if (isSource(mediaElement)) {
+          if (isVideo(mediaElement.parentElement)) {
+            mediaElement.parentElement.load();
+          }
         }
+        // `HTMLElement` background-image
+      } else {
+        setElementStyle(mediaElement, { backgroundImage: `url("${src}")` });
       }
-      // `HTMLElement` background-image
-    } else {
-      setElementStyle(mediaElement, { backgroundImage: `url("${src}")` });
+      removeAttribute(mediaElement, dataSRC);
     }
-    removeAttribute(mediaElement, dataSRC);
+    // On probe error the placeholder/`data-src` stay put (a later DLL() call
+    // can retry), but the callback still fires so callers never hang.
     if (isFunction(imageCallback)) imageCallback();
     off(loadTarget, loadEv, loadWrapper);
+    off(mediaObject, "error", errorWrapper);
+  };
+  const errorWrapper = () => {
+    failed = true;
+    loadWrapper();
   };
 
   on(loadTarget, loadEv, loadWrapper);
+  on(mediaObject, "error", errorWrapper);
 
   mediaObject.src = src;
   if (newVideo) {

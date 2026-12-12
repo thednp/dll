@@ -21,6 +21,17 @@ bun add @thednp/dll
 vp add @thednp/dll
 ```
 
+The package is **ESM-only** — there is no CommonJS build or `require` export. If you are migrating from an older release, switch `require("@thednp/dll")` to `import DLL from "@thednp/dll"`. DLL is a browser library: its dependency `@thednp/shorty` touches `document` at import time, so import it on the client only (e.g. dynamic `import()` in SSR frameworks).
+
+For plain browser-global usage, `dist/index.js` is a self-contained IIFE bundle exposing the `DLL` global (all dependencies bundled):
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@thednp/dll/dist/index.js"></script>
+<script>
+  DLL(".lazy-container", () => console.log("all loaded"));
+</script>
+```
+
 # Base syntax
 
 ```js

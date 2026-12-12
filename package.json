@@ -47,7 +47,7 @@
   },
   "scripts": {
     "prepare": "vp config",
-    "dev": "CHOKIDAR_USEPOLLING=1 vp dev docs",
+    "dev": "vpr build && CHOKIDAR_USEPOLLING=1 vp dev docs",
     "pre-test": "vpr clean-coverage",
     "clean-coverage": "rm -rf coverage .nyc_output",
     "test": "vpr pre-test && vp test",

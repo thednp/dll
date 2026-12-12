@@ -180,6 +180,45 @@ describe("loadMedia", () => {
     expect((document.querySelector("#t") as HTMLImageElement).getAttribute("src")).toBeNull();
   });
 
+  test("probe error keeps the placeholder but still fires the callback", () => {
+    document.body.innerHTML = `<img id="t" data-src="missing.jpg" alt="">`;
+    const { probes, fire } = captureCreatedElements();
+    const callback = vi.fn();
+
+    loadMedia(document.querySelector("#t") as HTMLImageElement, callback);
+    fire(probes("IMG")[0], "error");
+
+    const target = document.querySelector("#t") as HTMLImageElement;
+    expect(target.getAttribute("src")).toBeNull();
+    expect(target.getAttribute("data-src")).toBe("missing.jpg");
+    expect(callback).toHaveBeenCalledTimes(1);
+
+    // Listeners are cleaned up: a late load event is ignored.
+    fire(probes("IMG")[0], "load");
+    expect(target.getAttribute("src")).toBeNull();
+    expect(callback).toHaveBeenCalledTimes(1);
+  });
+
+  test("probe error on the last item still completes the DLL callback", () => {
+    document.body.innerHTML = `<div id="c">
+      <img id="a" data-src="a.jpg" alt="">
+      <img id="b" data-src="b.jpg" alt="">
+    </div>`;
+    const { probes, fire } = captureCreatedElements();
+    const callback = vi.fn();
+
+    DLL("#c", callback);
+    const [probeA, probeB] = probes("IMG");
+    fire(probeA, "load");
+    expect(callback).not.toHaveBeenCalled();
+
+    fire(probeB, "error");
+    expect(callback).toHaveBeenCalledTimes(1);
+    expect((document.querySelector("#b") as HTMLImageElement).getAttribute("data-src")).toBe(
+      "b.jpg",
+    );
+  });
+
   test("sets a <source> src even without a <video> parent", () => {
     document.body.innerHTML = `<div><source id="t" data-src="clip.webm"></div>`;
     const { probes, fire } = captureCreatedElements();

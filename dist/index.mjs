@@ -21,18 +21,27 @@ const loadMedia = (mediaElement, imageCallback) => {
 	const newVideo = isSOURCE ? createElement("VIDEO") : null;
 	const mediaObject = createElement(isSOURCE ? "SOURCE" : "IMG");
 	const loadTarget = isSOURCE ? newVideo : mediaObject;
+	let failed = false;
 	const loadWrapper = () => {
-		if (isImage(mediaElement) || isSource(mediaElement)) {
-			mediaElement.src = src;
-			if (isSource(mediaElement)) {
-				if (isVideo(mediaElement.parentElement)) mediaElement.parentElement.load();
-			}
-		} else setElementStyle(mediaElement, { backgroundImage: `url("${src}")` });
-		removeAttribute(mediaElement, dataSRC);
+		if (!failed) {
+			if (isImage(mediaElement) || isSource(mediaElement)) {
+				mediaElement.src = src;
+				if (isSource(mediaElement)) {
+					if (isVideo(mediaElement.parentElement)) mediaElement.parentElement.load();
+				}
+			} else setElementStyle(mediaElement, { backgroundImage: `url("${src}")` });
+			removeAttribute(mediaElement, dataSRC);
+		}
 		if (isFunction(imageCallback)) imageCallback();
 		off(loadTarget, loadEv, loadWrapper);
+		off(mediaObject, "error", errorWrapper);
+	};
+	const errorWrapper = () => {
+		failed = true;
+		loadWrapper();
 	};
 	on(loadTarget, loadEv, loadWrapper);
+	on(mediaObject, "error", errorWrapper);
 	mediaObject.src = src;
 	if (newVideo) {
 		newVideo.append(mediaObject);

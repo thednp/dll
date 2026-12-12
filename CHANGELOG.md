@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `loadMedia` probe failures no longer hang callers: if the preload probe
+  fires `error` (404/network), the placeholder and `data-src` stay in place
+  for a later retry, but the completion callback still fires. Detached
+  `<video>` probes also get an explicit `load()` call so resource selection
+  runs in browsers that don't start fetching on append alone.
 - `getMediaElements` empty-match handling: Shorty's `querySelectorAll`
   returns an empty (truthy) list instead of `null`, which made the
   self-element and document-wide fallback branches unreachable. Matches are

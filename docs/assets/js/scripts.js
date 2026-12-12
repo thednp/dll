@@ -1,15 +1,18 @@
 // utility
 function elementInViewport (element) { //check element is in viewport
 	var rect = element.getBoundingClientRect();
-	return ( 
-		rect.top >= 0
-		&& rect.left >= 0
+	return (
+		rect.bottom >= 0
+		&& rect.right >= 0
 		&& rect.top <= (window.innerHeight || document.documentElement.clientHeight)
+		&& rect.left <= (window.innerWidth || document.documentElement.clientWidth)
 	)
 }
 
-function makeSRC(element,size){
-	element.setAttribute('data-src','https://picsum.photos/'+size+'.jpg');
+// Seeded picsum URLs: deterministic image per element, and the probe preload
+// and the final <img> request share one cacheable URL.
+function makeSRC(element,seed,size){
+	element.setAttribute('data-src','https://picsum.photos/seed/'+seed+'/'+size+'.jpg');
 }
 
 //generate a random image from http://dummy-image-generator.com/
@@ -18,24 +21,24 @@ var fill = document.querySelector('.fill'),
 	sizeSmall = '900/410',
 	avgSize = '980/800';
 
-makeSRC(fill,'3840/2160');
+makeSRC(fill,'dll-cover','3840/2160');
 
 var testCols1 = document.getElementsByClassName('testCol1')[0], 
 		itms1 = testCols1.getElementsByTagName('IMG');
 
 for ( var i=0, itl=itms1.length; i<itl; i++ ){
-	makeSRC(itms1[i],sizeSmall);
+	makeSRC(itms1[i],'dll-col1-'+i,sizeSmall);
 }
 
 var testCols2 = document.getElementsByClassName('testCol2')[0], 
 		itms2 = testCols2.getElementsByTagName('IMG');
-makeSRC(testCols2,avgSize);
+makeSRC(testCols2,'dll-col2-bg',avgSize);
 for ( var i=0, itl=itms2.length; i<itl; i++ ){
-	makeSRC(itms2[i],sizeSmall);
+	makeSRC(itms2[i],'dll-col2-'+i,sizeSmall);
 }
 
 var testCols3 = document.getElementsByClassName('testCol3')[0];
-makeSRC(testCols3,avgSize);
+makeSRC(testCols3,'dll-col3-bg',avgSize);
 
 //some DLL demo
 var loader = document.getElementsByClassName('page-loader')[0], 
@@ -67,7 +70,7 @@ function callback(){
 	var itms = testCols1.getElementsByTagName('IMG'), il = itms.length;
 	for ( var i = 0; i<il; i++ ) {
 		var dl = 350*i;
-		fn = i===(il-1) ? finished : '';
+		var fn = i===(il-1) ? finished : '';
 		KUTE.fromTo(itms[i], 
 			{ opacity: 0 },
 			{ opacity: 1 },
