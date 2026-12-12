@@ -37,12 +37,17 @@ Double Lazy Load for Images, Videos and Background Images.
 - Keep relative source imports with their `.ts` extensions.
 - Do not reintroduce Deno tooling (`deno fmt`/`deno lint`, `denoland/setup-deno`).
 - Preserve the public API and package exports unless a change is explicitly approved.
+- No `istanbul ignore` comments in `src/`: reach branches with tests or restructure the code (see `loadMedia`/`getMediaElements`).
+
+## Testing
+
+Tests run in happy-dom (`environment: "happy-dom"` in `vite.config.ts`), which never fires `load` for images. `loadMedia` preloads through a detached probe element from `document.createElement` and swaps the real `src` in on its `load` event — so tests capture probes with a `createElement` spy and dispatch `load`/`loadstart` on them manually. Follow that pattern (`captureCreatedElements` in `test/dll.test.ts`) instead of waiting for real load events. The suite maintains 100% coverage of `src/`; keep it there when adding code.
 
 ## Publish Check
 
 - [ ] No `istanbul ignore` comments in `dist/`.
 - [ ] `vp check`, `vp test`, `vp pack` pass.
 - [ ] Version bumped in `package.json` and `CHANGELOG.md` updated.
-- [ ] CI uses `voidzero-dev/setup-vp` with `vp check` / `vp pack`; no Deno steps.
+- [ ] CI uses `voidzero-dev/setup-vp` with `vp check` / `vp pack` / `vp test`; no Deno steps.
 - [ ] Install docs list, in order: `npm install`, `pnpm add`, `bun add`, `vp add`.
 - [ ] Banner only on the IIFE/UMD bundle in `vite.config.ts` `pack` options.

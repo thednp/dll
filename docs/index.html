@@ -273,11 +273,11 @@ DLL(myWrapper, callback);
       <li>With DLL.js works with videos as well. How cool is that?</li>
       <li>Works for <code>&lt;img&gt;</code> and other elements as well, to update the <code>background-image</code></li>
       <li>When an element other than image/video is targeted, it will also lazy load it's child elements having the <code>data-src</code> attribute</li>
-      <li>You can also call DLL to do lazy load for all elements in a page at once, by simply using <code>DLL();</code></li>
+      <li>You can also call DLL to do lazy load for all elements in a page at once, by simply using <code>DLL(document.body);</code></li>
       <li>DLL has callback ability and it's triggered when the target element is loaded or it's last element is loaded</li>
       <li>With a <code>elementInViewport</code> function you can lazy load elements on scroll, like the example above</li>
       <li>It's super light, around 1Kb in size and you can do so much with it</li>
-      <li>Give it <a href="http://polyfill.io">polyfills</a> and legacy browsers will thank you</li>
+      <li>Targets modern browsers; no polyfills required for the core lazy-loading behavior</li>
     </ul>
   </div>	
 
@@ -293,7 +293,7 @@ DLL(myWrapper, callback);
     <ul>
       <li>For SEO reasons, don't use it for content images unless their really big and affect the page load speed</li>
       <li>Use it wisely and you can achieve higher page load speed while allowing crawlers to cache your images, this can be done using two images: one hidden, with proper <code>src</code> attribute and another one visible with <code>data-src</code> attribute</li>
-      <li>Don't do <code>DLL();</code> or <code>DLL('body');</code> unless you really want to do that, you may want to change what happens with each element alone</li>
+      <li>Don't do <code>DLL('body');</code> unless you really want to load the whole page at once, you may want to change what happens with each element alone. Note <code>DLL()</code> without a target does nothing.</li>
       <li>You may want to add a CSS class to a parent target and check it when a certain event such as scroll is used, you don't want bubbles, right?</li>
 
     </ul>

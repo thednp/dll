@@ -1,13 +1,36 @@
 # @thednp/dll
 
-Double Lazy Load for Images, Videos and Background Images.
+Double Lazy Load for Images, Videos and Background Images. A tiny browser
+library: give it a target selector/element, and it loads every `data-src`
+image, video source, or background element at/under that target.
 
-Install:
+Install (in this order):
 
   npm install @thednp/dll
   pnpm add @thednp/dll
   bun add @thednp/dll
   vp add @thednp/dll
 
-Entry points: dist/index.mjs (ESM), dist/index.cjs (CJS), dist/index.js (browser global DLL), types in dist/index.d.mts.
-See AGENTS.md for commands and conventions.
+Usage:
+
+  import DLL from "@thednp/dll";
+  DLL(".lazy-container", () => console.log("all loaded"));
+
+  // page-wide:
+  DLL(document.body);
+
+Behavior:
+
+- Target resolution: the element itself if it has `data-src`, matching
+  descendants, both, else a document-wide `data-src` search.
+- `<img>`/`<source>` get `src` set after a detached probe element loads;
+  other elements get `background-image` instead. `data-src` is removed.
+- The optional callback fires once, after the last matched element loads.
+- Runtime dependency: `@thednp/shorty`.
+
+Entry points: dist/index.mjs (ESM), dist/index.cjs (CJS), dist/index.js
+(browser global DLL, IIFE), types in dist/index.d.mts / dist/index.d.cts.
+
+Development: Vite+ (`vp install`, `vp check`, `vp test`, `vp pack`). Tests
+run in happy-dom and dispatch probe `load` events manually; see
+test/dll.test.ts. See AGENTS.md for conventions and the publish checklist.

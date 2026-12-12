@@ -1,6 +1,5 @@
 # Double Lazy Load
 
-[![Coverage Status](https://coveralls.io/repos/github/thednp/dll/badge.svg)](https://coveralls.io/github/thednp/dll)
 [![ci](https://github.com/thednp/dll/actions/workflows/ci.yml/badge.svg)](https://github.com/thednp/dll/actions/workflows/ci.yml)
 [![NPM Version](https://img.shields.io/npm/v/@thednp/dll.svg)](https://www.npmjs.com/package/@thednp/dll)
 [![NPM Downloads](https://img.shields.io/npm/dm/@thednp/dll.svg)](http://npm-stat.com/charts.html?package=@thednp/dll)
@@ -10,7 +9,7 @@ Double Lazy Load for videos, images and background images. Sourced with Typescri
 
 # Demo
 
-Right [here](http://thednp.github.io/dll). Also provides some tips on how to use.
+Right [here](https://thednp.github.io/dll). Also provides some tips on how to use.
 
 ## Install
 
@@ -31,7 +30,7 @@ DLL("selector", callback);
 
 # What it does
 
-- Integrates nicelly into your projects and provides build tools
+- Integrates nicely into your projects and provides build tools
 - Do lazy loading for an element that is subject to lazy load via `data-src`, or
 - Do to all child items of a given element
 - Do <code>backgroundImage</code> to elements other than <code>&lt;img&gt;</code> if they have <code>data-src</code> attribute.
@@ -41,7 +40,8 @@ DLL("selector", callback);
 
 # Works with
 
-Any valid selector or no selector.
+Any valid CSS selector, or a target `Element`. The target is required —
+calling `DLL()` without one does nothing.
 
 ```js
 import DLL from "@thednp/dll";
@@ -53,8 +53,19 @@ DLL(".uniqueClassName", callBack);
 DLL("#uniqueID", callBack);
 
 // lazy loads any items with data-src from the entire page
-DLL();
+DLL(document.body, callBack);
 ```
+
+## How targets are resolved
+
+For the given target element, in order:
+
+1. the element itself, when it carries `data-src`;
+2. all descendant elements with `data-src`;
+3. both of the above, when both apply;
+4. if neither matches anywhere at or under the target, all `data-src` elements in the document.
+
+`<img>` and `<source>` elements get their `src` set once a detached probe element finishes loading; any other element gets `background-image` applied instead. The optional callback fires once the last matched element has loaded.
 
 If you want to lazy load on scroll, with [isElementInViewport](https://github.com/thednp/shorty/blob/master/src/is/isElementInViewport.ts) you can do:
 
@@ -87,6 +98,19 @@ function callback() {
   console.log("I just finished lazy loading the last element for #myElement");
 }
 ```
+
+# Development
+
+This project uses [Vite+](https://viteplus.dev/guide/) (`vp`) for installs, checks, tests, and builds:
+
+```sh
+vp install   # install dependencies
+vp check     # format + lint + type check
+vp test      # run the happy-dom test suite (100% coverage)
+vp pack      # build dist/ (and refresh docs/assets/js via `vp run build`)
+```
+
+The tests run in happy-dom, which never fires `load` for probe images, so the suite captures the detached probe elements `loadMedia` creates and dispatches `load`/`loadstart` on them manually — see `test/dll.test.ts`.
 
 # License
 
